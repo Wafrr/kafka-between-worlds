@@ -3,6 +3,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { LEVELS, canMove as free } from '../levels'
 import { api } from '../api'
+import scareImage from '../assets/jumpscare-monster.png'
 
 const props = defineProps({ start: { type: Number, default: 0 }, signed: Boolean })
 const emit = defineEmits(['exit', 'saved'])
@@ -366,7 +367,7 @@ function triggerScare() {
 
   setTimeout(() => {
     scareVisible.value = false
-  }, 700)
+  }, 1800)
 }
 </script>
 
@@ -401,7 +402,13 @@ function triggerScare() {
         aria-label="Игровая карта библиотеки"
       ></canvas>
 
-      <div v-if="scareVisible" class="win-overlay scare"><h2>👁 👁</h2></div>
+<div v-if="scareVisible" class="jumpscare">
+  <img
+    :src="scareImage"
+    alt="Terrifying creature"
+    class="jumpscare-image"
+  />
+</div>
 
       <div v-if="won" class="win-overlay">
         <span class="eyebrow">CHAPTER COMPLETE</span>
@@ -547,6 +554,44 @@ canvas {
 
   .game-footer {
     justify-content: center;
+  }
+}
+.jumpscare {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.96);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  animation: jumpscareFade 1.8s ease-out forwards;
+}
+
+.jumpscare-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  animation: monsterAppear 0.2s ease-out;
+}
+
+@keyframes monsterAppear {
+  0% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes jumpscareFade {
+  0%, 12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
   }
 }
 </style>
